@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Chen — Full Stack MERN Developer</title>
+<meta name="description" content="Portfolio of Maya Chen, a Full Stack MERN Developer building fast, reliable web applications with MongoDB, Express, React and Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Custom cursor dot (desktop only, handled in JS) -->
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">MC<span class="nav-logo-cursor">_</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" class="nav-link"><span class="nav-num">01</span>about</a></li>
+      <li><a href="#stack" class="nav-link"><span class="nav-num">02</span>stack</a></li>
+      <li><a href="#work" class="nav-link"><span class="nav-num">03</span>work</a></li>
+      <li><a href="#experience" class="nav-link"><span class="nav-num">04</span>experience</a></li>
+      <li><a href="#contact" class="nav-link"><span class="nav-num">05</span>contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">let's talk</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">
+        <span class="dot-live"></span>
+        <span id="terminalLine">available for new projects</span>
+      </p>
+      <h1 class="hero-title">
+        <span class="hero-title-line">I build things</span>
+        <span class="hero-title-line">that live on</span>
+        <span class="hero-title-line hero-title-accent">every layer<span class="cursor-blink">.</span></span>
+      </h1>
+      <p class="hero-sub">
+        I'm <strong>Maya Chen</strong>, a full stack developer working end to end across
+        <span class="stack-word" data-layer="mongo">MongoDB</span>,
+        <span class="stack-word" data-layer="express">Express</span>,
+        <span class="stack-word" data-layer="react">React</span> and
+        <span class="stack-word" data-layer="node">Node.js</span> —
+        from schema design to the pixel the user finally clicks.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">
+          <span>View my work</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-num" data-count="4">0</span>
+          <span class="hero-meta-label">years shipping<br>production code</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-num" data-count="38">0</span>
+          <span class="hero-meta-label">projects<br>deployed</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-num" data-count="99">0</span>
+          <span class="hero-meta-label">Lighthouse score,<br>typical build</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE ELEMENT: interactive MERN stack cross-section -->
+    <div class="stack-diagram" aria-label="Interactive diagram of the MERN stack">
+      <p class="stack-diagram-caption">hover a layer / click to send a request</p>
+      <div class="stack-layers" id="stackLayers">
+        <button class="stack-layer" data-layer="react" style="--layer-color:#4FD1C5;">
+          <span class="stack-layer-index">04</span>
+          <span class="stack-layer-name">React</span>
+          <span class="stack-layer-desc">renders the UI in the browser</span>
+        </button>
+        <button class="stack-layer" data-layer="node" style="--layer-color:#8B7FD6;">
+          <span class="stack-layer-index">03</span>
+          <span class="stack-layer-name">Node.js</span>
+          <span class="stack-layer-desc">runs the JavaScript server</span>
+        </button>
+        <button class="stack-layer" data-layer="express" style="--layer-color:#C9A66B;">
+          <span class="stack-layer-index">02</span>
+          <span class="stack-layer-name">Express</span>
+          <span class="stack-layer-desc">routes &amp; middleware</span>
+        </button>
+        <button class="stack-layer" data-layer="mongo" style="--layer-color:#5FAE6E;">
+          <span class="stack-layer-index">01</span>
+          <span class="stack-layer-name">MongoDB</span>
+          <span class="stack-layer-desc">stores the documents</span>
+        </button>
+        <div class="stack-pulse" id="stackPulse"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-cue">
+    <span>scroll</span>
+    <span class="hero-scroll-line"></span>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow">01 — about</p>
+    <div class="about-grid">
+      <h2 class="section-heading">
+        I like the seam between systems — where the database, the API and the interface
+        all have to agree on the same truth.
+      </h2>
+      <div class="about-body">
+        <p>
+          I started out debugging PHP forms for a campus newspaper, and got hooked the
+          moment I realized a website could talk back to a database in real time. These
+          days I work almost entirely in JavaScript and TypeScript — designing schemas
+          in MongoDB, building REST and GraphQL APIs on Express and Node, and shipping
+          the interface in React.
+        </p>
+        <p>
+          I care most about the parts users never see: query performance, sane error
+          states, auth that doesn't leak, and code the next developer can actually read.
+          Outside of client work I maintain a couple of small open-source utilities and
+          mentor junior engineers moving into full stack roles.
+        </p>
+        <div class="about-facts">
+          <div class="about-fact"><span>Based in</span><strong>Austin, TX (remote-friendly)</strong></div>
+          <div class="about-fact"><span>Currently</span><strong>Senior Full Stack Engineer, Fieldnote</strong></div>
+          <div class="about-fact"><span>Also known for</span><strong>talks on API design at local meetups</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK / SKILLS ============ -->
+<section class="section section-alt" id="stack">
+  <div class="section-inner">
+    <p class="section-eyebrow">02 — stack</p>
+    <h2 class="section-heading">Tools I reach for, grouped by the job they do.</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card" style="--card-color:#5FAE6E;">
+        <div class="skill-card-head">
+          <span class="skill-card-index">01</span>
+          <h3>Data</h3>
+        </div>
+        <p class="skill-card-desc">Where the truth lives.</p>
+        <ul class="skill-tags">
+          <li>MongoDB</li><li>Mongoose</li><li>PostgreSQL</li><li>Redis</li><li>Prisma</li>
+        </ul>
+      </div>
+      <div class="skill-card" style="--card-color:#C9A66B;">
+        <div class="skill-card-head">
+          <span class="skill-card-index">02</span>
+          <h3>API</h3>
+        </div>
+        <p class="skill-card-desc">Where the rules get enforced.</p>
+        <ul class="skill-tags">
+          <li>Express</li><li>REST</li><li>GraphQL</li><li>JWT / OAuth</li><li>Zod</li>
+        </ul>
+      </div>
+      <div class="skill-card" style="--card-color:#8B7FD6;">
+        <div class="skill-card-head">
+          <span class="skill-card-index">03</span>
+          <h3>Runtime</h3>
+        </div>
+        <p class="skill-card-desc">Where the code actually runs.</p>
+        <ul class="skill-tags">
+          <li>Node.js</li><li>Docker</li><li>AWS (EC2, S3, Lambda)</li><li>CI/CD</li><li>Nginx</li>
+        </ul>
+      </div>
+      <div class="skill-card" style="--card-color:#4FD1C5;">
+        <div class="skill-card-head">
+          <span class="skill-card-index">04</span>
+          <h3>Interface</h3>
+        </div>
+        <p class="skill-card-desc">Where the user meets it all.</p>
+        <ul class="skill-tags">
+          <li>React</li><li>TypeScript</li><li>Next.js</li><li>Redux / Zustand</li><li>Tailwind CSS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK / PROJECTS ============ -->
+<section class="section" id="work">
+  <div class="section-inner">
+    <p class="section-eyebrow">03 — selected work</p>
+    <h2 class="section-heading">A few projects worth a closer look.</h2>
+
+    <div class="projects" id="projects">
+
+      <article class="project" data-tilt>
+        <div class="project-media" style="--media-color:#4FD1C5;">
+          <div class="project-media-grid"></div>
+          <span class="project-media-tag">01</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span>MongoDB</span><span>Express</span><span>React</span><span>Node</span><span>Stripe</span>
+          </div>
+          <h3>Fieldnote</h3>
+          <p>A field-service platform for solar technicians — real-time job dispatch, offline-first
+             logging, and a Stripe-backed invoicing flow. Handles 6k+ jobs/month in production.</p>
+          <div class="project-links">
+            <a href="#" class="project-link">Live site ↗</a>
+            <a href="#" class="project-link">Case study ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-tilt>
+        <div class="project-media" style="--media-color:#C9A66B;">
+          <div class="project-media-grid"></div>
+          <span class="project-media-tag">02</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span>MongoDB</span><span>GraphQL</span><span>React</span><span>Redis</span>
+          </div>
+          <h3>Loopboard</h3>
+          <p>A collaborative kanban tool with live cursors and sub-100ms sync across clients, built
+             on a GraphQL subscriptions layer with Redis pub/sub fan-out.</p>
+          <div class="project-links">
+            <a href="#" class="project-link">Live site ↗</a>
+            <a href="#" class="project-link">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-tilt>
+        <div class="project-media" style="--media-color:#8B7FD6;">
+          <div class="project-media-grid"></div>
+          <span class="project-media-tag">03</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span>Node</span><span>Express</span><span>MongoDB</span><span>Docker</span>
+          </div>
+          <h3>Reef API</h3>
+          <p>An open-source rate-limited API gateway for small teams — pluggable auth strategies,
+             usage analytics, and a one-command Docker deploy. 1,400+ GitHub stars.</p>
+          <div class="project-links">
+            <a href="#" class="project-link">GitHub ↗</a>
+            <a href="#" class="project-link">Docs ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-tilt>
+        <div class="project-media" style="--media-color:#5FAE6E;">
+          <div class="project-media-grid"></div>
+          <span class="project-media-tag">04</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span>React</span><span>Next.js</span><span>MongoDB</span><span>Tailwind</span>
+          </div>
+          <h3>Almanac</h3>
+          <p>A publishing platform for independent newsletters — MDX-based editor, subscriber
+             analytics dashboard, and Stripe billing for paid tiers.</p>
+          <div class="project-links">
+            <a href="#" class="project-link">Live site ↗</a>
+            <a href="#" class="project-link">Case study ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section section-alt" id="experience">
+  <div class="section-inner">
+    <p class="section-eyebrow">04 — experience</p>
+    <h2 class="section-heading">Where I've built things.</h2>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-track"><div class="timeline-progress" id="timelineProgress"></div></div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2023 — present</span>
+          <h3>Senior Full Stack Engineer, Fieldnote</h3>
+          <p>Lead a team of four building the MERN core of a field-service platform. Cut median
+             API response time by 40% through query and index work in MongoDB.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2021 — 2023</span>
+          <h3>Full Stack Developer, Loopboard</h3>
+          <p>Built the GraphQL subscriptions layer and real-time sync engine from scratch;
+             owned the React front end through two major redesigns.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2019 — 2021</span>
+          <h3>Backend Developer, Northgate Software</h3>
+          <p>Migrated a monolith to an Express-based microservice architecture; introduced
+             automated testing that cut regression bugs by roughly a third.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2018</span>
+          <h3>B.S. Computer Science, University of Texas</h3>
+          <p>Focused coursework on databases and distributed systems; graduated with honors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">05 — contact</p>
+    <h2 class="section-heading contact-heading">Have a project in mind?<br>Let's get it running.</h2>
+
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Ada Lovelace" required>
+          <span class="field-error" id="nameError"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="ada@example.com" required>
+          <span class="field-error" id="emailError"></span>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell me about what you're building..." required></textarea>
+          <span class="field-error" id="messageError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+          <span class="btn-submit-text">Send message</span>
+          <span class="btn-submit-loader"></span>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="contact-side">
+        <a href="mailto:hello@mayachen.dev" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">hello@mayachen.dev</span>
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-value">github.com/mayachen</span>
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">linkedin.com/in/mayachen</span>
+        </a>
+        <div class="contact-status">
+          <span class="dot-live"></span> Currently open to select freelance work
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span id="year"></span> Maya Chen. Built with React principles, written in plain HTML.</span>
+    <a href="#top" class="footer-top">back to top ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
